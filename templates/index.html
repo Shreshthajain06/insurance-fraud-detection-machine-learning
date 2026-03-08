@@ -1,0 +1,377 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ClaimShield AI | Fraud Detection</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+      <div class="logo">
+        <div class="logo-box">CS</div>
+
+        <div class="logo-text">
+          <h1>ClaimShield AI</h1>
+          <div class="tagline">Insurance Fraud Detection System</div>
+        </div>
+      </div>
+
+      <div class="status">AI Risk Engine</div>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <h2>Smart Insurance Claim Analysis</h2>
+
+      <p>
+        Enter policy, incident, and claim information. Our machine learning
+        model will evaluate fraud probability instantly.
+      </p>
+    </section>
+
+    <form id="fraudForm" class="dashboard">
+      <!-- POLICY -->
+
+      <section class="card wide">
+        <h3>Policy Information</h3>
+
+        <div class="form-grid four">
+          <div class="field">
+            <label>Months as Customer</label>
+            <input type="number" name="months_as_customer" value="328" />
+          </div>
+
+          <div class="field">
+            <label>Age</label>
+            <input type="number" name="age" value="48" />
+          </div>
+
+          <div class="field">
+            <label>Policy State</label>
+            <select name="policy_state">
+              <option value="OH">OH</option>
+              <option value="IL">IL</option>
+              <option value="IN">IN</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Policy CSL</label>
+            <select name="policy_csl">
+              <option value="250/500">250/500</option>
+              <option value="100/300">100/300</option>
+              <option value="500/1000">500/1000</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Deductible</label>
+            <input type="number" name="policy_deductable" value="1000" />
+          </div>
+
+          <div class="field">
+            <label>Annual Premium</label>
+            <input
+              type="number"
+              step="0.01"
+              name="policy_annual_premium"
+              value="1406.91"
+            />
+          </div>
+
+          <div class="field">
+            <label>Umbrella Limit</label>
+            <input type="number" name="umbrella_limit" value="0" />
+          </div>
+
+          <div class="field">
+            <label>Capital Gains</label>
+            <input type="number" name="capital-gains" value="53300" />
+          </div>
+
+          <div class="field">
+            <label>Capital Loss</label>
+            <input type="number" name="capital-loss" value="0" />
+          </div>
+        </div>
+      </section>
+
+      <!-- INSURED PROFILE -->
+
+      <section class="card">
+        <h3>Insured Profile</h3>
+
+        <div class="form-grid two">
+          <div class="field">
+            <label>Sex</label>
+            <select name="insured_sex">
+              <option value="MALE">Male</option>
+              <option value="FEMALE">Female</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Education</label>
+            <select name="insured_education_level">
+              <option value="High School">High School</option>
+              <option value="Associate">Associate</option>
+              <option value="College">College</option>
+              <option value="Masters">Masters</option>
+              <option value="MD">MD</option>
+              <option value="PhD">PhD</option>
+              <option value="JD">JD</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Occupation</label>
+            <select name="insured_occupation">
+              <option value="exec-managerial">Exec Managerial</option>
+              <option value="sales">Sales</option>
+              <option value="tech-support">Tech Support</option>
+              <option value="prof-specialty">Professional Specialty</option>
+              <option value="craft-repair">Craft Repair</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Hobbies</label>
+            <select name="insured_hobbies">
+              <option value="reading">Reading</option>
+              <option value="movies">Movies</option>
+              <option value="golf">Golf</option>
+              <option value="camping">Camping</option>
+              <option value="kayaking">Kayaking</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Relationship</label>
+            <select name="insured_relationship">
+              <option value="husband">Husband</option>
+              <option value="wife">Wife</option>
+              <option value="own-child">Own Child</option>
+              <option value="unmarried">Unmarried</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- INCIDENT -->
+
+      <section class="card">
+        <h3>Incident Information</h3>
+
+        <div class="form-grid two">
+          <div class="field">
+            <label>Incident Type</label>
+            <select name="incident_type">
+              <option value="Single Vehicle Collision">
+                Single Vehicle Collision
+              </option>
+              <option value="Multi-vehicle Collision">
+                Multi Vehicle Collision
+              </option>
+              <option value="Vehicle Theft">Vehicle Theft</option>
+              <option value="Parked Car">Parked Car</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Collision Type</label>
+            <select name="collision_type">
+              <option value="Side Collision">Side Collision</option>
+              <option value="Front Collision">Front Collision</option>
+              <option value="Rear Collision">Rear Collision</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Severity</label>
+            <select name="incident_severity">
+              <option value="Minor Damage">Minor Damage</option>
+              <option value="Major Damage">Major Damage</option>
+              <option value="Total Loss">Total Loss</option>
+              <option value="Trivial Damage">Trivial Damage</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Authorities Contacted</label>
+            <select name="authorities_contacted">
+              <option value="Police">Police</option>
+              <option value="Fire">Fire</option>
+              <option value="Ambulance">Ambulance</option>
+              <option value="None">None</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Incident State</label>
+            <select name="incident_state">
+              <option value="OH">OH</option>
+              <option value="IL">IL</option>
+              <option value="IN">IN</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Incident City</label>
+            <select name="incident_city">
+              <option value="Columbus">Columbus</option>
+              <option value="Arlington">Arlington</option>
+              <option value="Riverwood">Riverwood</option>
+              <option value="Northbend">Northbend</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Hour of Day</label>
+            <input type="number" name="incident_hour_of_the_day" value="5" />
+          </div>
+
+          <div class="field">
+            <label>Vehicles Involved</label>
+            <input type="number" name="number_of_vehicles_involved" value="1" />
+          </div>
+
+          <div class="field">
+            <label>Property Damage</label>
+            <select name="property_damage">
+              <option value="NO">NO</option>
+              <option value="YES">YES</option>
+              <option value="?">Unknown</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Bodily Injuries</label>
+            <input type="number" name="bodily_injuries" value="1" />
+          </div>
+
+          <div class="field">
+            <label>Witnesses</label>
+            <input type="number" name="witnesses" value="2" />
+          </div>
+
+          <div class="field">
+            <label>Police Report Available</label>
+            <select name="police_report_available">
+              <option value="YES">YES</option>
+              <option value="NO">NO</option>
+              <option value="?">Unknown</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLAIM -->
+
+      <section class="card">
+        <h3>Claim Financials</h3>
+
+        <div class="form-grid two">
+          <div class="field">
+            <label>Total Claim Amount</label>
+            <input type="number" name="total_claim_amount" value="71610" />
+          </div>
+
+          <div class="field">
+            <label>Injury Claim</label>
+            <input type="number" name="injury_claim" value="6510" />
+          </div>
+
+          <div class="field">
+            <label>Property Claim</label>
+            <input type="number" name="property_claim" value="13020" />
+          </div>
+
+          <div class="field">
+            <label>Vehicle Claim</label>
+            <input type="number" name="vehicle_claim" value="52080" />
+          </div>
+        </div>
+      </section>
+
+      <!-- VEHICLE -->
+
+      <section class="card">
+        <h3>Vehicle Information</h3>
+
+        <div class="form-grid two">
+          <div class="field">
+            <label>Auto Make</label>
+            <select name="auto_make">
+              <option value="Saab">Saab</option>
+              <option value="Ford">Ford</option>
+              <option value="BMW">BMW</option>
+              <option value="Toyota">Toyota</option>
+              <option value="Audi">Audi</option>
+              <option value="Honda">Honda</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Auto Year</label>
+            <input type="number" name="auto_year" value="2004" />
+          </div>
+
+          <div class="field">
+            <label>Incident Day</label>
+            <input type="number" name="incident_day" value="25" />
+          </div>
+
+          <div class="field">
+            <label>Incident Month</label>
+            <input type="number" name="incident_month" value="1" />
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+
+      <section class="result-panel">
+        <div class="result-header">
+          <h3>Fraud Prediction</h3>
+
+          <button type="submit" id="submitBtn">Run Analysis</button>
+        </div>
+
+        <div id="loadingBox" class="loading hidden">
+          Analyzing claim data...
+        </div>
+
+        <div id="errorBox" class="error hidden"></div>
+
+        <div id="resultBox" class="result hidden">
+          <div class="result-main">
+            <div>
+              <div id="resultLabel" class="result-label">Low Risk</div>
+              <div id="resultMessage"></div>
+            </div>
+
+            <div id="resultPercent" class="result-score">0%</div>
+          </div>
+
+          <div class="meter-track">
+            <div id="progressFill" class="meter-fill"></div>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
